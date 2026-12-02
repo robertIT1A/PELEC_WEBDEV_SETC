@@ -4,7 +4,7 @@
    2. Mobile menu
    3. Navbar: highlight the section you are on
    4. Scroll animations
-   5. Services carousel (3 cards)
+   5. "What We Repair" cards + service popup
    6. Products: list, filter chips, details popup
    7. Popups: open / close
    8. Repair form: checking the inputs + "Inquiry Sent!"
@@ -50,6 +50,11 @@ function closeMobileMenu() {
   menuToggle.setAttribute("aria-expanded", "false");
   menuToggle.setAttribute("aria-label", "Open menu");
 }
+
+// If the window gets wider than a phone, close the phone menu
+window.matchMedia("(min-width: 641px)").addEventListener("change", (e) => {
+  if (e.matches) closeMobileMenu();
+});
 
 /* =====================
    3. Navbar highlight
@@ -99,74 +104,62 @@ document
   .forEach((el) => animationWatcher.observe(el));
 
 /* =====================
-   5. Services carousel
+   5. "What We Repair" cards
 ====================== */
-const scene = document.getElementById("carouselScene");
-const cards = document.querySelectorAll(".card");
-const totalCards = cards.length;
+// Text for the service details popup (from the Figma service popups)
+const services = {
+  laptop: {
+    title: "Laptop/Desktop Repair",
+    image: "PICS/service-laptop.png",
+    description:
+      "We provide reliable repair and maintenance services to keep your laptops and desktop computers in good working condition.",
+    offered: ["No Power- Motherboard Repair", "LCD Replacement Laptop", "Laptop Cleaning", "Laptop Upgrade (HDD to SSD)", "Laptop Upgrade (Ram)", "Macbook Repair", "GPU Repair"],
+  },
+  printer: {
+    title: "Printer Repair",
+    image: "PICS/service-printer.png",
+    description:
+      "Get reliable solutions for printer issues and maintenance to ensure smooth and efficient printing.",
+    offered: ["Cleaning", "Reset", "Waste Pad Replacement", "No Power- Board Repair"],
+  },
+  cellphone: {
+    title: "Cellphone Repair",
+    image: "PICS/service-cellphone.png",
+    description:
+      "From common phone issues to hardware problems, we provide solutions to keep your device working properly.",
+    offered: ["LCD Replacement", "Battery Replacement", "Charging Port Replacement", "Water Damage Repair", "Board Level Repair", "Virus Removal", "Icloud and Google bypass"],
+  },
+};
 
-let activeIndex = 1; // start with the middle card (Printer Repair) in front, like in Figma
-let startX = 0;
-let dragDistance = 0;
-let isDragging = false;
+function openService(key) {
+  const service = services[key];
+  document.getElementById("smTitle").textContent = service.title;
+  document.getElementById("smDescription").textContent = service.description;
 
-function updateCarousel() {
-  cards.forEach((card, index) => {
-    // position of this card compared to the active one: -1 = left, 0 = center, 1 = right
-    let offset = index - activeIndex;
-    if (offset > totalCards / 2) offset -= totalCards;
-    if (offset < -totalCards / 2) offset += totalCards;
-
-    card.style.setProperty("--offset", offset);
-    card.classList.toggle("active", offset === 0);
-  });
-}
-
-function goTo(index) {
-  activeIndex = (index + totalCards) % totalCards; // wraps around: after the last card comes the first
-  updateCarousel();
-}
-
-// Drag or swipe left/right
-scene.addEventListener("pointerdown", (e) => {
-  if (e.target.closest(".card-arrow")) return; // let the arrow button work normally
-  isDragging = true;
-  startX = e.clientX;
-  dragDistance = 0;
-  scene.classList.add("dragging");
-});
-
-scene.addEventListener("pointermove", (e) => {
-  if (isDragging) dragDistance = e.clientX - startX;
-});
-
-function endDrag() {
-  if (!isDragging) return;
-  isDragging = false;
-  scene.classList.remove("dragging");
-  if (dragDistance < -50) goTo(activeIndex + 1); // swiped left -> next card
-  if (dragDistance > 50) goTo(activeIndex - 1); // swiped right -> previous card
-}
-
-scene.addEventListener("pointerup", endDrag);
-scene.addEventListener("pointercancel", endDrag);
-scene.addEventListener("pointerleave", endDrag);
-
-cards.forEach((card, index) => {
-  // click a side card to bring it to the front
-  card.addEventListener("click", () => {
-    if (Math.abs(dragDistance) > 6) return; // that was a drag, not a click
-    goTo(index);
+  const list = document.getElementById("smList");
+  list.innerHTML = "";
+  service.offered.forEach((item) => {
+    const li = document.createElement("li");
+    li.textContent = item;
+    list.appendChild(li);
   });
 
-  // arrow button on the front card -> next card
-  card.querySelector(".card-arrow").addEventListener("click", (e) => {
-    e.stopPropagation();
-    goTo(activeIndex + 1);
-  });
-});
+  const imageBox = document.getElementById("smImage");
+  imageBox.innerHTML = "";
+  const img = document.createElement("img");
+  img.src = service.image;
+  img.alt = service.title;
+  img.dataset.placeholder = "Service Photo";
+  imageBox.appendChild(img);
+  usePlaceholderIfMissing(img);
 
-updateCarousel();
+  openModal("serviceModal");
+}
+
+// Clicking anywhere on a card opens its description popup (same as the Figma prototype)
+document.querySelectorAll(".repair-card").forEach((card) => {
+  card.addEventListener("click", () => openService(card.dataset.service));
+});
 
 /* =====================
    6. Products
@@ -250,14 +243,90 @@ const catalog = {
   },
 };
 
-// PLACEHOLDER: add real prices and descriptions here (use the exact product name).
+// Prices and descriptions (use the exact product name from the catalog).
+// Descriptions below are copied from the Figma product popups.
+// PLACEHOLDER: prices are still "PHP 0.00" like in Figma — add real ones, e.g. price: "PHP 1,200.00"
+const ssdText =
+  "Breathe new life into your laptop or desktop. This high-speed Solid State Drive drastically reduces boot times, accelerates application loading, and provides durable, shock-resistant storage for your most important files.";
+const flashText =
+  "A sleek, portable USB drive designed for everyday data transfer. Features plug-and-play compatibility, making it perfect for storing documents, school files, and media on the go.";
+const monitorText =
+  "Experience crisp, vibrant visuals with this sleek desktop monitor. Featuring a slim bezel design and reliable refresh rates, it is perfect for both daily office productivity and casual gaming.";
+const wifiAdapterText =
+  "Easily upgrade your older desktop PC or laptop with fast, stable wireless internet connectivity. A compact, plug-and-play solution to eliminate messy ethernet cables.";
+
 const productDetails = {
+  // Storage
   "Sandisk SD Card 16gb": {
     description:
       "Reliable, high-capacity storage for digital cameras, drones, and mobile devices. Built to withstand harsh conditions while delivering fast read speeds for HD video and burst photography.",
   },
-  // "Hiksemi 128gb SSD": { price: "PHP 1,200.00", description: "..." },
+  "Transcend 32gb Flashdrive": { description: flashText },
+  "Transcend 64gb Flashdrive": { description: flashText },
+  "Hiksemi 512gb SSD": { description: ssdText },
+  "Hiksemi 128gb SSD": { description: ssdText },
+
+  // Peripherals & Accessories
+  'N Vision 20" Monitor': { description: monitorText },
+  'N Vision 24" Monitor': { description: monitorText },
+  "A4tech Mouse": {
+    description:
+      "A durable, classic optical mouse built for all-day comfort. Features a highly accurate sensor and an ergonomic ambidextrous design for standard office and home use.",
+  },
+  "Inplay MS-246 MSS Speaker": {
+    description:
+      "Compact and stylish multimedia speakers that deliver clear, balanced audio without taking up valuable desk space. Powered by USB for easy setup.",
+  },
+  "Rapoo Web Camera 2K HD": {
+    description:
+      "Upgrade your video quality for online classes and professional meetings. Delivers sharp 2K resolution, auto-focus tracking, and features a built-in noise-canceling microphone for crystal clear communication.",
+  },
+  "EDIFIER Speaker": {
+    description:
+      "Premium desktop audio engineered for rich bass and crystal-clear highs. The perfect audio upgrade for immersive gaming, movie watching, and music listening.",
+  },
+
+  // Networking
+  "Tp Link WR840N Router": {
+    description:
+      "A reliable 300Mbps wireless N router designed for small to medium homes. Provides stable, fast Wi-Fi for daily web browsing, emailing, and video streaming with easy setup features.",
+  },
+  "Tp link 5 Port Gigabit": {
+    description:
+      "Instantly expand your wired network. Connect up to five devices (like PCs, gaming consoles, and smart TVs) with blazing-fast gigabit speeds and zero configuration required.",
+  },
+  "Vention Wifi Receiver": { description: wifiAdapterText },
+  "Vention USB Wifi Adapter": { description: wifiAdapterText },
+  "Lan to Lan Cable": {
+    description:
+      "Heavy-duty, high-speed Ethernet cable designed for maximum network stability. Essential for lag-free gaming, fast downloads, and uninterrupted router-to-PC connections.",
+  },
+
+  // Vendo Machines
+  "Pisowifi Vendo Machine": {
+    description:
+      "A complete, ready-to-operate coin-operated Wi-Fi hotspot system. An excellent passive income generator for sari-sari stores and local businesses, featuring a custom portal and bandwidth management.",
+  },
+  "Allan Timer": {
+    description:
+      "The industry standard for coin-operated businesses. A highly reliable timer relay board used for PC rentals, arcade machines, and custom Piso Wi-Fi setups.",
+  },
+  "Allan Water Timer": {
+    description:
+      "A specialized, durable coin-operated timer designed specifically for automated water dispensing and refilling stations.",
+  },
+  "Comlock": {
+    description:
+      "A heavy-duty security lock designed to protect your vendo machine's coin box and internal hardware against tampering and theft.",
+  },
+  "Cage": {
+    description:
+      "A rugged, custom-welded steel security enclosure. Essential for outdoor Piso Wi-Fi deployments to protect your investment from vandalism and harsh weather.",
+  },
 };
+
+// The products shown first under "All" (same 5 as the Figma "All" page)
+const featured = ["Pisowifi Vendo Machine", "Tp Link WR840N Router", "Hiksemi 512gb SSD", 'N Vision 24" Monitor', "A4tech Mouse"];
 
 // "Hiksemi 128gb SSD" -> "hiksemi-128gb-ssd"
 function toFileName(name) {
@@ -339,8 +408,14 @@ function renderMore() {
   showMoreBtn.hidden = shownCount >= currentList.length;
 }
 
+// "All" starts with the featured products, then everything else
+const allProducts = [
+  ...featured.map((name) => products.find((p) => p.name === name)).filter(Boolean),
+  ...products.filter((p) => !featured.includes(p.name)),
+];
+
 function showProducts(category) {
-  currentList = category === "all" ? products : products.filter((p) => p.category === category);
+  currentList = category === "all" ? allProducts : products.filter((p) => p.category === category);
   shownCount = 0;
   productGrid.innerHTML = "";
   renderMore();
@@ -434,6 +509,8 @@ document.addEventListener("keydown", (e) => {
 document.querySelectorAll("[data-open-repair]").forEach((btn) => {
   btn.addEventListener("click", () => {
     closeMobileMenu();
+    const openPopup = document.querySelector(".modal-overlay.open"); // e.g. the service details
+    if (openPopup) closeModal(openPopup);
     openModal("repairModal");
   });
 });
