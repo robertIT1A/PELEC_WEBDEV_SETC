@@ -173,7 +173,7 @@
           <img src="PICS/about-workshop.jpg" alt="SETC repair workbench" data-placeholder="About Photo" />
         </div>
 
-        <h2 class="about-title slide-in-right">YOUR TRUSTED PARTNER IN TECHNOLOGY</h2>
+        <h2 class="about-title slide-in-right">Your Trusted Partner in Technology</h2>
 
         <div class="about_text slide-in-right">
           <h3>What We Do</h3>
@@ -201,18 +201,18 @@
         <h2 class="section-title fade-in">Shop by Category</h2>
 
         <div class="selection fade-in" role="group" aria-label="Filter products by category">
-          <button class="chip active" data-filter="all">All</button>
-          <button class="chip" data-filter="storage">Storage</button>
-          <button class="chip" data-filter="components">Computer Components</button>
-          <button class="chip" data-filter="peripherals">Peripherals &amp; Accessories</button>
-          <button class="chip" data-filter="networking">Networking</button>
-          <button class="chip" data-filter="printers">Printers &amp; Inks</button>
-          <button class="chip" data-filter="cables">Cables &amp; Adapters</button>
-          <button class="chip" data-filter="vendo">Vendo Machines</button>
-          <button class="chip" data-filter="others">Software &amp; Others</button>
+          <button class="chip active" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip" data-filter="storage" aria-pressed="false">Storage</button>
+          <button class="chip" data-filter="components" aria-pressed="false">Computer Components</button>
+          <button class="chip" data-filter="peripherals" aria-pressed="false">Peripherals &amp; Accessories</button>
+          <button class="chip" data-filter="networking" aria-pressed="false">Networking</button>
+          <button class="chip" data-filter="printers" aria-pressed="false">Printers &amp; Inks</button>
+          <button class="chip" data-filter="cables" aria-pressed="false">Cables &amp; Adapters</button>
+          <button class="chip" data-filter="vendo" aria-pressed="false">Vendo Machines</button>
+          <button class="chip" data-filter="others" aria-pressed="false">Software &amp; Others</button>
         </div>
 
-        <!-- Product cards are created by script.js from the "catalog" list -->
+        <!-- Product cards are created by script.js from the "productList" (114 products, same as Figma) -->
         <div class="selection_item" id="productGrid"></div>
 
         <div class="show-more-wrap">
@@ -225,7 +225,7 @@
                          CONTACT
       =========================================== -->
       <section class="contact container" id="contact">
-        <h2 class="contact-title fade-in">CONTACTS</h2>
+        <h2 class="section-title contact-title fade-in">Contact Us</h2>
 
         <div class="contact_content">
           <div class="contact_cards slide-in-left">
@@ -233,7 +233,7 @@
               <div class="box"><i class="fa-solid fa-phone"></i></div>
               <div>
                 <p class="contact-label">CALL US</p>
-                <a class="contact-value" href="tel:09917641395">0991 764 1395</a>
+                <a class="contact-value" href="tel:09958945774">0995 894 5774</a>
               </div>
             </div>
 
@@ -307,7 +307,6 @@
         </button>
 
         <h3 id="repairTitle">Repair</h3>
-        <!-- PLACEHOLDER: Figma still says "H5 Header 5" here -->
         <p class="popup-sub">Tell us about your device and we'll contact you.</p>
 
         <div class="field">
@@ -339,7 +338,7 @@
         </button>
         <p class="popup-note">
           Need urgent help?<br />
-          Call <a href="tel:0427953560">(042) 795-3560</a> or <a href="tel:09205540467">0920 554 0467</a>.
+          Call <a href="tel:09958945774">0995 894 5774</a>.
         </p>
       </form>
     </div>
@@ -404,8 +403,6 @@
             <p class="pm-price" id="pmPrice">PHP 0.00</p>
             <p class="pm-cat-label"><i class="fa-solid fa-tag"></i> Category</p>
             <p class="pm-cat" id="pmCategory">Category</p>
-            <p class="pm-type" id="pmType"></p>
-            <p class="pm-options" id="pmOptions"></p>
           </div>
         </div>
 
