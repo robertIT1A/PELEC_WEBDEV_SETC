@@ -17,7 +17,7 @@
 function makePlaceholder(label) {
   const box = document.createElement("div");
   box.className = "img-placeholder";
-  box.innerHTML = `<i class="fa-regular fa-image"></i><span>${label}</span>`;
+  box.innerHTML = `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>${label}</span>`;
   return box;
 }
 
@@ -61,9 +61,11 @@ window.matchMedia("(min-width: 641px)").addEventListener("change", (e) => {
 ====================== */
 const navItems = document.querySelectorAll(".nav_item");
 
+// Like Figma: on the Home section no link is highlighted; on the other sections
+// the current one is bold, cyan and underlined.
 function setActiveLink(id) {
   navItems.forEach((link) => {
-    link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
+    link.classList.toggle("active", id !== "home" && link.getAttribute("href") === `#${id}`);
   });
 }
 

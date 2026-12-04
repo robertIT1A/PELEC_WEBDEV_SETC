@@ -12,15 +12,20 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
     />
-    <!-- Icons -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    />
     <link rel="stylesheet" href="style.css" />
   </head>
 
   <body>
+    <!-- Home background from Figma (soft glows + circuit lines) -->
+    <div class="home-bg" aria-hidden="true">
+      <div class="home-bg-art">
+        <span class="glow glow-1"></span>
+        <span class="glow glow-2"></span>
+        <span class="glow glow-3"></span>
+        <svg class="bg-circuit" width="760" height="820" viewBox="0 0 760 820" fill="none" aria-hidden="true"><g opacity="0.09" stroke="#0056B3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M40 120H220L260 160H420"/><circle cx="420" cy="160" r="6"/><path d="M120 260H300L340 220H520L560 260H700"/><circle cx="700" cy="260" r="6"/><circle cx="120" cy="260" r="6"/><path d="M60 420H180L220 460V560L260 600H400"/><circle cx="400" cy="600" r="6"/><path d="M600 380V500L640 540H740"/><circle cx="600" cy="380" r="6"/><path d="M300 700H480L520 660H660"/><circle cx="660" cy="660" r="6"/><circle cx="300" cy="700" r="6"/><path d="M480 60V120L520 160H640"/><circle cx="640" cy="160" r="6"/><path d="M160 760L200 720H260"/><circle cx="260" cy="720" r="6"/></g></svg>
+      </div>
+    </div>
+
     <!-- ==========================================
                        NAVBAR
     =========================================== -->
@@ -35,14 +40,14 @@
 
       <div class="nav-menu" id="navMenu">
         <nav class="navbar">
-          <a href="#home" class="nav_item active">Home</a>
+          <a href="#home" class="nav_item">Home</a>
           <a href="#services" class="nav_item">Services</a>
           <a href="#about" class="nav_item">About</a>
           <a href="#products" class="nav_item">Products</a>
           <a href="#contact" class="nav_item">Contact</a>
         </nav>
         <button class="btn btn-primary book" data-open-repair>
-          Book a Repair <i class="fa-solid fa-arrow-right"></i>
+          Book a Repair <svg class="icon icon-book" viewBox="0 0 26 25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.8 24.1L24.1 12.8 12.2 0.85M24.1 12.8L0.85 12.2"/></svg>
         </button>
       </div>
     </header>
@@ -54,23 +59,23 @@
       <section class="hero container" id="home">
         <div class="hero_left scale-in">
           <h1 class="hero-title">BUILD IT<br />UPGRADE IT<br />FIX IT</h1>
-          <h2 class="hero-sub">EVERYTHING YOU NEED FOR YOUR DEVICE.</h2>
+          <h2 class="hero-sub">EVERYTHING YOU NEED <br />FOR YOUR DEVICE.</h2>
           <h3 class="hero-tagline">Quality Products, Reliable Services.</h3>
           <p class="hero-text">
             We specialize in trading, selling, and repairing device parts, accessories, and software
             to meet all your high-tech needs.
           </p>
           <p class="hero-location">
-            <i class="fa-solid fa-location-dot"></i>
+            <svg class="icon icon-pin" viewBox="0 0 14 17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.86 6.76c0 3.69-4.16 7.53-5.55 8.72a.75.75 0 0 1-.9 0C5.01 14.3.85 10.45.85 6.76a6 6 0 0 1 12.01 0Z"/><circle cx="6.85" cy="6.76" r="2.25"/></svg>
             Benco Bldg Zamora St. Brgy 7, Lucena, Philippines, 4301
           </p>
 
           <div class="btn_hero">
             <a href="#products" class="btn btn-primary">
-              Browse Products <i class="fa-solid fa-cart-shopping"></i>
+              Browse Products <svg class="icon icon-cart" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0.83 0.83H4.17L6.4 11.99C6.48 12.38 6.68 12.72 6.99 12.97 7.29 13.21 7.68 13.34 8.07 13.33H16.17C16.56 13.34 16.94 13.21 17.24 12.97 17.55 12.72 17.76 12.38 17.83 11.99L19.17 5H5"/><circle cx="7.5" cy="17.5" r="0.83"/><circle cx="16.67" cy="17.5" r="0.83"/></svg>
             </a>
             <a href="#services" class="btn btn-outline">
-              View our Services <i class="fa-solid fa-arrow-down"></i>
+              View our Services <svg class="icon icon-down" viewBox="0 0 15 19" aria-hidden="true"><path fill="currentColor" d="M7.36 0h-1v18h2V0h-1Zm-.7 18.71a1 1 0 0 0 1.41 0l6.37-6.37a1 1 0 0 0-1.42-1.41l-5.66 5.66-5.65-5.66A1 1 0 0 0 .29 12.34l6.37 6.37Z"/></svg>
             </a>
           </div>
         </div>
@@ -119,7 +124,7 @@
           </div>
         </div>
 
-        <h2 class="section-title fade-in">What We Repair:</h2>
+        <h2 class="section-title repair-heading fade-in">What We Repair:</h2>
 
         <!-- 3 repair cards (Figma "Component 10"): hovering a card makes it bigger and
              shows the arrow; clicking anywhere on the card opens its description popup -->
@@ -129,10 +134,10 @@
               <img class="repair-photo" src="PICS/service-laptop.png" alt="" data-placeholder="Service Photo" />
               <span class="repair-footer">
                 <span class="repair-info">
-                  <i class="fa-solid fa-desktop repair-icon" aria-hidden="true"></i>
-                  <span class="repair-title">Laptop/<br />Desktop Repair</span>
+                  <svg class="icon repair-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+                  <span class="repair-title">Laptop/<br class="br-wide" />Desktop <br class="br-narrow" />Repair</span>
                 </span>
-                <span class="repair-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+                <span class="repair-arrow" aria-hidden="true"><svg class="icon icon-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
               </span>
             </span>
           </button>
@@ -142,10 +147,10 @@
               <img class="repair-photo" src="PICS/service-printer.png" alt="" data-placeholder="Service Photo" />
               <span class="repair-footer">
                 <span class="repair-info">
-                  <i class="fa-solid fa-print repair-icon" aria-hidden="true"></i>
+                  <svg class="icon repair-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
                   <span class="repair-title">Printer<br />Repair</span>
                 </span>
-                <span class="repair-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+                <span class="repair-arrow" aria-hidden="true"><svg class="icon icon-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
               </span>
             </span>
           </button>
@@ -155,10 +160,10 @@
               <img class="repair-photo" src="PICS/service-cellphone.png" alt="" data-placeholder="Service Photo" />
               <span class="repair-footer">
                 <span class="repair-info">
-                  <i class="fa-solid fa-mobile-screen repair-icon" aria-hidden="true"></i>
+                  <svg class="icon repair-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
                   <span class="repair-title">Cellphone<br />Repair</span>
                 </span>
-                <span class="repair-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+                <span class="repair-arrow" aria-hidden="true"><svg class="icon icon-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
               </span>
             </span>
           </button>
@@ -230,7 +235,7 @@
         <div class="contact_content">
           <div class="contact_cards slide-in-left">
             <div class="contact-card">
-              <div class="box"><i class="fa-solid fa-phone"></i></div>
+              <div class="box"><svg class="icon box-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
               <div>
                 <p class="contact-label">CALL US</p>
                 <a class="contact-value" href="tel:09958945774">0995 894 5774</a>
@@ -238,7 +243,7 @@
             </div>
 
             <div class="contact-card">
-              <div class="box"><i class="fa-solid fa-location-dot"></i></div>
+              <div class="box"><svg class="icon box-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
               <div>
                 <p class="contact-label">ADDRESS</p>
                 <a
@@ -252,7 +257,7 @@
             </div>
 
             <div class="contact-card">
-              <div class="box"><i class="fa-regular fa-clock"></i></div>
+              <div class="box"><svg class="icon box-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
               <div>
                 <p class="contact-label">SHOP HOURS</p>
                 <p class="contact-value">Monday to Sunday - 9:00 AM - 6:00 PM</p>
@@ -260,7 +265,7 @@
             </div>
 
             <div class="contact-card">
-              <div class="box"><i class="fa-regular fa-envelope"></i></div>
+              <div class="box"><svg class="icon box-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
               <div>
                 <p class="contact-label">EMAIL</p>
                 <a class="contact-value" href="mailto:jcebreo041088@gmail.com">jcebreo041088@gmail.com</a>
@@ -268,7 +273,7 @@
             </div>
 
             <div class="contact-card">
-              <div class="box"><i class="fa-brands fa-facebook-f"></i></div>
+              <div class="box"><svg class="icon box-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></div>
               <div>
                 <p class="contact-label">FACEBOOK</p>
                 <a class="contact-value" href="https://www.facebook.com/secomputertrading" target="_blank" rel="noopener"
@@ -281,10 +286,14 @@
           <div class="map slide-in-right">
             <iframe
               title="SETC location on Google Maps"
-              src="https://maps.google.com/maps?q=WJM7%2BG2F%20Lucena%20City%20Quezon&z=17&output=embed"
+              src="https://maps.google.com/maps?q=WJM7%2BG2F%20Lucena%20City%20Quezon&z=18&output=embed"
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
             ></iframe>
+            <!-- Address label over the pin, like the Figma map -->
+            <div class="map-label" aria-hidden="true">
+              Zamora St, WJM7+G2F, Granja St, Lucena City, 4301 Quezon, Philippines
+            </div>
           </div>
         </div>
       </section>
@@ -302,9 +311,7 @@
     =========================================== -->
     <div class="modal-overlay" id="repairModal" aria-hidden="true">
       <form class="popup repair-form" id="repairForm" role="dialog" aria-modal="true" aria-labelledby="repairTitle" novalidate>
-        <button type="button" class="popup-close" data-close-modal aria-label="Close">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+        <button type="button" class="popup-close" data-close-modal aria-label="Close">x</button>
 
         <h3 id="repairTitle">Repair</h3>
         <p class="popup-sub">Tell us about your device and we'll contact you.</p>
@@ -334,7 +341,7 @@
         </div>
 
         <button type="submit" class="btn btn-primary btn-block">
-          Send Repair Inquiry <i class="fa-solid fa-arrow-right"></i>
+          Send Repair Inquiry <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </button>
         <p class="popup-note">
           Need urgent help?<br />
@@ -348,7 +355,7 @@
     =========================================== -->
     <div class="modal-overlay" id="successModal" aria-hidden="true">
       <div class="popup success-popup" role="dialog" aria-modal="true" aria-labelledby="successTitle">
-        <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+        <div class="success-icon"><svg class="icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
         <h3 id="successTitle">Inquiry Sent!</h3>
         <p>
           Thank you! We've received your repair request.<br />
@@ -366,7 +373,7 @@
     <div class="modal-overlay" id="serviceModal" aria-hidden="true">
       <div class="service-modal" role="dialog" aria-modal="true" aria-labelledby="smTitle">
         <button type="button" class="sm-close" data-close-modal aria-label="Close">
-          <i class="fa-solid fa-xmark"></i>
+          <svg class="icon icon-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
         <img class="sm-logo" src="PICS/SETC Navbar Logo.png" alt="SETC logo" />
 
@@ -392,7 +399,7 @@
         <div class="pm-header">
           <p>Product Details</p>
           <button type="button" class="pm-close" data-close-modal aria-label="Close">
-            <i class="fa-solid fa-xmark"></i>
+            <svg class="icon icon-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
 
@@ -401,7 +408,7 @@
           <div class="pm-info">
             <h3 id="pmName">Product Name</h3>
             <p class="pm-price" id="pmPrice">PHP 0.00</p>
-            <p class="pm-cat-label"><i class="fa-solid fa-tag"></i> Category</p>
+            <p class="pm-cat-label"><svg class="icon icon-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg> Category</p>
             <p class="pm-cat" id="pmCategory">Category</p>
           </div>
         </div>
